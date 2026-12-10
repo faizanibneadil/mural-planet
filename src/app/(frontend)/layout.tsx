@@ -1,6 +1,8 @@
 import React from 'react'
 import { Poppins } from 'next/font/google'
 import '@/styles/globals.css'
+import { Footer } from '@/components/site/Footer'
+import { Header } from '@/components/site/Header'
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -18,7 +20,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={poppins.variable}>
       <body>
+        <Header />
         <main>{children}</main>
+        <Footer />
       </body>
     </html>
   )
