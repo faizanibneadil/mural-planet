@@ -35,6 +35,7 @@
     --accent-strong: #a65200;
     --highlight: #fffaeb;
     --highlight-foreground: #061c45;
+    --subtle-foreground: #24304a;
 }
 
 @theme inline {
@@ -77,6 +78,7 @@
     --color-accent-strong: var(--accent-strong);
     --color-highlight: var(--highlight);
     --color-highlight-foreground: var(--highlight-foreground);
+    --color-subtle-foreground: var(--subtle-foreground);
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
