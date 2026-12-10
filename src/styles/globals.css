@@ -30,6 +30,7 @@
 
     /* Extra brand tokens (same pattern as shadcn's own) */
     --accent-soft: #ffefd9;
+    --accent-soft-foreground: #1f2a45;
     --primary-muted: #c8d0dd;
 }
 
@@ -68,6 +69,7 @@
     --color-foreground: var(--foreground);
     --color-background: var(--background);
     --color-accent-soft: var(--accent-soft);
+    --color-accent-soft-foreground: var(--accent-soft-foreground);
     --color-primary-muted: var(--primary-muted);
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
