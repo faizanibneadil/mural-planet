@@ -37,7 +37,7 @@ export function CtaBand({
               href={secondary.href}
               className={cn(
                 buttonVariants({ size: 'lg', variant: 'outline' }),
-                'border-muted-foreground text-primary-foreground hover:bg-primary-foreground/15',
+                'border-primary-foreground text-primary-foreground hover:bg-primary-foreground/15',
               )}
             >
               {secondary.label}
