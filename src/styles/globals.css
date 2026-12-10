@@ -32,6 +32,9 @@
     --accent-soft: #ffefd9;
     --accent-soft-foreground: #1f2a45;
     --primary-muted: #c8d0dd;
+    --accent-strong: #a65200;
+    --highlight: #fffaeb;
+    --highlight-foreground: #061c45;
 }
 
 @theme inline {
@@ -71,6 +74,9 @@
     --color-accent-soft: var(--accent-soft);
     --color-accent-soft-foreground: var(--accent-soft-foreground);
     --color-primary-muted: var(--primary-muted);
+    --color-accent-strong: var(--accent-strong);
+    --color-highlight: var(--highlight);
+    --color-highlight-foreground: var(--highlight-foreground);
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
