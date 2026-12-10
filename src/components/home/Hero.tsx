@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { Badge } from '@/components/ui/badge'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import cafe from '../../../public/2.jpeg'
@@ -13,7 +14,9 @@ export function Hero() {
   return (
     <section className="mx-auto grid max-w-[1280px] grid-cols-1 items-end gap-10 px-5 pt-10 pb-16 md:px-12 lg:grid-cols-[420px_minmax(0,1fr)]">
       <div className="flex flex-col gap-5 pb-3">
-        {/* HERO_TAG */}
+        <Badge className="rounded-full bg-accent-soft px-2.5 py-[3px] text-[13px] font-normal tracking-[0.02em] normal-case text-primary">
+          Mural studio · Karachi
+        </Badge>
         <h1 className="text-5xl leading-[1.02] md:text-[62px]">Walls that bring people in.</h1>
         <p className="text-lg text-pretty">
           Hand-painted murals for restaurants, schools, hotels, brands and public spaces across Karachi.
