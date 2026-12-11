@@ -11,6 +11,13 @@
     // see https://developers.cloudflare.com/workers/configuration/compatibility-flags/#global-fetch-strictly-public
     "global_fetch_strictly_public",
   ],
+  // Live on muralplanet.devslix.com (devslix.com is on this Cloudflare account)
+  "routes": [
+    {
+      "pattern": "muralplanet.devslix.com",
+      "custom_domain": true,
+    },
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS",
