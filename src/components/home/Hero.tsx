@@ -1,38 +1,47 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { Arrow } from '@/components/site/icons'
 import { buttonVariants } from '@/components/ui/button'
-import { Tag } from '@/components/site/Tag'
 import { cn } from '@/lib/utils'
-import cafe from '../../../public/2.jpeg'
-import illustration from '../../../public/17.jpeg'
-import graffiti from '../../../public/9.jpeg'
-import outdoor from '../../../public/14.jpeg'
-
-const photo = 'h-full w-full rounded-xl object-cover'
+import wall from '../../../public/12.jpeg'
 
 export function Hero() {
   return (
-    <section className="mx-auto grid max-w-[1280px] grid-cols-1 items-end gap-10 px-5 pt-10 pb-16 md:px-12 lg:grid-cols-[420px_minmax(0,1fr)]">
-      <div className="flex flex-col gap-5 pb-3">
-        <Tag>Mural studio · Karachi</Tag>
-        <h1 className="text-5xl leading-[1.02] md:text-[62px]">Walls that bring people in.</h1>
-        <p className="text-lg text-pretty">
-          Hand-painted murals for restaurants, schools, hotels, brands and public spaces across Karachi.
-        </p>
-        <div className="flex flex-wrap gap-2.5">
-          <Link href="/contact" className={cn(buttonVariants({ size: 'lg' }))}>
-            Get a free quote
-          </Link>
-          <Link href="/work" className={cn(buttonVariants({ size: 'lg', variant: 'outline' }))}>
-            See our work
-          </Link>
-        </div>
-      </div>
-      <div className="grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)] grid-rows-[160px_140px] gap-3.5 md:grid-rows-[220px_200px]">
-        <Image src={cafe} alt="Cafe mural, wide shot" className={`row-span-2 ${photo}`} priority sizes="40vw" />
-        <Image src={illustration} alt="Illustrated feature wall" className={photo} sizes="20vw" />
-        <Image src={graffiti} alt="Graffiti lettering wall" className={photo} sizes="20vw" />
-        <Image src={outdoor} alt="Outdoor Karachi wall" className={`col-span-2 ${photo}`} sizes="40vw" />
+    <section className="hero wrap flex flex-col items-center gap-7 pt-[clamp(56px,8vw,112px)] pb-12 text-center">
+      <h1 data-tag="" className="max-w-[11.5ch] text-[clamp(3.5rem,7.6vw,7.75rem)] leading-[.96]">
+        <span className="in inline-block">Walls that</span>{' '}
+        <span className="in in-2 inline-block">
+          bring{' '}
+          <span className="pop relative inline-block h-[.8em] w-[1.6em] overflow-hidden rounded-full align-[-.04em]">
+            <Image src={wall} alt="" fill sizes="200px" className="object-cover" priority />
+          </span>
+        </span>{' '}
+        <span className="in in-3 relative inline-block">
+          people
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 300 24"
+            preserveAspectRatio="none"
+            className="draw absolute -bottom-[.12em] left-[-2%] h-[.22em] w-[104%] overflow-visible"
+          >
+            <path
+              d="M4 16 C 60 6, 140 4, 296 10"
+              fill="none"
+              stroke="var(--accent)"
+              strokeWidth="12"
+              strokeLinecap="round"
+            />
+          </svg>
+        </span>{' '}
+        <span className="in in-3 inline-block">in.</span>
+      </h1>
+      <p className="in in-4 max-w-[46ch]">
+        Hand-painted murals for restaurants, schools, hotels, brands and public spaces across Karachi.
+      </p>
+      <div className="in in-4">
+        <Link href="/contact" className={cn(buttonVariants())}>
+          Get a free quote <Arrow />
+        </Link>
       </div>
     </section>
   )
