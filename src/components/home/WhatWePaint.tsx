@@ -1,36 +1,44 @@
 import Link from 'next/link'
+import { Arrow } from '@/components/site/icons'
 import { buttonVariants } from '@/components/ui/button'
-import { SectionHeading } from '@/components/site/SectionHeading'
 import { cn } from '@/lib/utils'
 
 const services = [
-  { name: 'Indoor murals', text: 'Dining rooms, lobbies, offices and classrooms', price: 300 },
-  { name: 'Outdoor & exterior walls', text: 'Weather-proof paints for facades and boundary walls', price: 400 },
-  { name: '3D illusion art', text: 'Selfie walls and floor art that people stop for', price: 600 },
-  { name: 'Logo & branding walls', text: 'Your identity painted at scale', price: 450 },
-  { name: 'Graffiti & street art', text: 'Bold lettering and colour for youthful spaces', price: 350 },
-  { name: 'Kids room murals', text: 'Playrooms, nurseries and school spaces', price: 300 },
+  { name: 'Indoor murals', text: 'Dining rooms, lobbies, offices and classrooms.' },
+  { name: 'Outdoor walls', text: 'Weather-proof facades and boundary walls.' },
+  { name: '3D illusion art', text: 'Selfie walls and floor art people stop for.' },
+  { name: 'Logo and branding walls', text: 'Your identity painted at scale.' },
+  { name: 'Graffiti and street art', text: 'Bold lettering for youthful spaces.' },
+  { name: 'Kids room murals', text: 'Playrooms, nurseries and school spaces.' },
 ]
+
+const slide = 'transition-transform duration-[250ms] ease-brand group-hover/row:translate-x-2'
 
 export function WhatWePaint() {
   return (
-    <section className="mx-auto grid max-w-[1280px] grid-cols-1 gap-12 px-5 py-16 md:px-12 lg:grid-cols-[320px_minmax(0,1fr)]">
-      <div className="flex flex-col gap-3">
-        <SectionHeading>What we paint</SectionHeading>
-        <p className="text-base text-foreground/85">
+    <section className="wrap grid grid-cols-1 gap-14 py-24 md:grid-cols-[minmax(0,.8fr)_minmax(0,1.4fr)]">
+      <div className="flex flex-col gap-5 self-start md:sticky md:top-[140px]">
+        <h2 className="reveal">What we paint</h2>
+        <p className="text-muted-foreground">
           Every wall is designed for its space, approved by you as a sketch, then hand-painted on site.
         </p>
-        <Link href="/services" className={cn(buttonVariants({ variant: 'ghost', size: 'lg' }), 'self-start px-1.5')}>
-          All services →
+        <Link href="/services" className={cn(buttonVariants(), 'self-start')}>
+          All services <Arrow />
         </Link>
       </div>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="border-b">
         {services.map((s) => (
-          <div key={s.name} className="flex flex-col gap-2 rounded-xl bg-card p-[26px]">
-            <span className="font-heading text-[22px] leading-tight font-bold">{s.name}</span>
-            <span className="flex-1 text-[15px] text-foreground/85">{s.text}</span>
-            <span className="text-[15px] font-semibold">from PKR {s.price} / sq ft</span>
-          </div>
+          <Link
+            key={s.name}
+            href="/services"
+            className="group/row reveal grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-6 border-t py-[26px] md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_auto]"
+          >
+            <span className={cn('font-bold', slide)}>{s.name}</span>
+            <p className={cn('text-muted-foreground max-md:hidden', slide)}>{s.text}</p>
+            <span aria-hidden="true" className={cn('text-[22px]', slide)}>
+              →
+            </span>
+          </Link>
         ))}
       </div>
     </section>

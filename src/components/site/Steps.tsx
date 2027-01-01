@@ -1,19 +1,36 @@
 import { cn } from '@/lib/utils'
 
-export type Step = { title: string; text: string }
+type Step = { title: string; text: string }
 
-export function Steps({ steps, className }: { steps: Step[]; className?: string }) {
+/** Numbered steps. With `line`, a rule joins the numbers and only the first one is orange. */
+export function Steps({ steps, line }: { steps: Step[]; line?: boolean }) {
   return (
-    <div className={cn('grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4', className)}>
-      {steps.map((s, i) => (
-        <div key={s.title} className="flex flex-col gap-2">
-          <span className="grid size-12 place-items-center rounded-full bg-accent font-heading text-xl font-bold text-accent-foreground">
-            {i + 1}
-          </span>
-          <span className="font-heading text-xl font-bold">{s.title}</span>
-          <span className="text-[15px] text-foreground/85">{s.text}</span>
-        </div>
-      ))}
+    <div className="relative">
+      {line && (
+        <span aria-hidden="true" className="absolute top-[27px] right-[10%] left-7 h-0.5 bg-border max-md:hidden" />
+      )}
+      <ol
+        className={cn(
+          'relative grid grid-cols-1 sm:grid-cols-2',
+          line ? 'gap-7 md:grid-cols-5' : 'gap-8 md:grid-cols-4',
+        )}
+      >
+        {steps.map((s, i) => (
+          <li key={s.title} className={`reveal rv-d${i} flex flex-col gap-3`}>
+            <span
+              aria-hidden="true"
+              className={cn(
+                'grid size-14 place-items-center rounded-full font-bold',
+                line && i > 0 ? 'bg-primary text-primary-foreground' : 'bg-accent text-accent-foreground',
+              )}
+            >
+              {i + 1}
+            </span>
+            <span className="font-bold">{s.title}</span>
+            <p className="text-muted-foreground">{s.text}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   )
 }
